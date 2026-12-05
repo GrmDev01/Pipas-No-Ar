@@ -20,6 +20,24 @@ function campoTexto(erros, nome, valor, rotulo, { obrigatorio = false, max, camp
   else if (MARCAS.test(valor)) erros[nome] = `Retire os símbolos < e > do campo ${campo}.`;
 }
 
+// Link do Google Maps (opcional). Só aceita endereços https de domínios do Google Maps,
+// para que ninguém cadastre um link para outro site ou um endereço perigoso (como javascript:).
+const HOSTS_MAPS = ['maps.google.com', 'maps.app.goo.gl'];
+const HOSTS_COM_CAMINHO_MAPS = ['www.google.com', 'google.com', 'goo.gl'];
+
+export function linkMapsValido(valor) {
+  if (valor.length > 300 || /\s/.test(valor) || MARCAS.test(valor)) return false;
+  let url;
+  try {
+    url = new URL(valor);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return false;
+  if (HOSTS_MAPS.includes(url.hostname)) return true;
+  return HOSTS_COM_CAMINHO_MAPS.includes(url.hostname) && url.pathname.startsWith('/maps');
+}
+
 export function validarFestival(entrada = {}) {
   const d = {
     nome: texto(entrada.nome),
@@ -28,6 +46,7 @@ export function validarFestival(entrada = {}) {
     data: texto(entrada.data),
     hora: texto(entrada.hora),
     endereco: texto(entrada.endereco),
+    mapa: texto(entrada.mapa),
     regras: texto(entrada.regras),
     status: texto(entrada.status),
     aviso: texto(entrada.aviso),
@@ -37,6 +56,9 @@ export function validarFestival(entrada = {}) {
   campoTexto(erros, 'apelido', d.apelido, 'o apelido', { max: 40, campo: 'Apelido' });
   campoTexto(erros, 'parceiros', d.parceiros, 'os parceiros', { max: 120, campo: 'Parceiros' });
   campoTexto(erros, 'endereco', d.endereco, 'o endereço', { obrigatorio: true, max: 120, campo: 'Endereço' });
+  if (d.mapa && !linkMapsValido(d.mapa)) {
+    erros.mapa = 'Cole um link do Google Maps que comece com https://, por exemplo https://maps.app.goo.gl/...';
+  }
   campoTexto(erros, 'regras', d.regras, 'as regras', { obrigatorio: true, max: 500, campo: 'Regras' });
   campoTexto(erros, 'aviso', d.aviso, 'o aviso', { max: 200, campo: 'Aviso' });
   if (!d.data) erros.data = 'Preencha a data, por exemplo 12/12/2026.';
