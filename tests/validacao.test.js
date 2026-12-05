@@ -51,8 +51,12 @@ test('cadastro exige e-mail válido e senha de 8 caracteres ou mais', () => {
 });
 
 test('nome da equipe é validado', () => {
+  assert.equal(validarEquipe('Linha Viva').valido, true);
+  assert.equal(validarEquipe('').valido, false);
+  assert.equal(validarEquipe('<b>x</b>').valido, false);
+});
 
-  test('valores exatamente no limite de tamanho são aceitos', () => {
+test('valores exatamente no limite de tamanho são aceitos', () => {
   assert.equal(validarFestival({ ...festivalOk, nome: 'a'.repeat(80) }).valido, true);
   assert.equal(validarFestival({ ...festivalOk, regras: 'a'.repeat(500) }).valido, true);
 });
@@ -60,8 +64,4 @@ test('nome da equipe é validado', () => {
 test('senha com exatamente 8 caracteres é aceita', () => {
   const r = validarCadastro({ nome: 'Ana', email: 'ana@exemplo.com', senha: '12345678' });
   assert.equal(r.erros.senha, undefined);
-});
-  assert.equal(validarEquipe('Linha Viva').valido, true);
-  assert.equal(validarEquipe('').valido, false);
-  assert.equal(validarEquipe('<b>x</b>').valido, false);
 });
