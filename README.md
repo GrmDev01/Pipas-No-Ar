@@ -1,5 +1,9 @@
 # Pipas no Ar
 
+![CI](https://github.com/GrmDev01/Pipas-No-Ar/actions/workflows/ci.yml/badge.svg)
+
+Site publicado: https://grmdev01.github.io/Pipas-No-Ar/
+
 Plataforma web para divulgar festivais de pipa. Qualquer pessoa consulta a lista pública, sem conta. Líderes de equipe, com permissão do administrador, cadastram, editam e cancelam os festivais da própria equipe.
 
 Projeto da disciplina Projeto de Software (Experiências Práticas). ODS 11, Cidades e Comunidades Sustentáveis. Todos os dados de exemplo são fictícios.
