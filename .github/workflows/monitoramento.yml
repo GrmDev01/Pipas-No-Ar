@@ -1,0 +1,16 @@
+name: Monitoramento
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+jobs:
+  verificar-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar se o site está no ar
+        run: |
+          codigo=$(curl -s -o pagina.html -w '%{http_code}' --max-time 20 https://grmdev01.github.io/Pipas-No-Ar/)
+          echo "Código HTTP: $codigo"
+          test "$codigo" = "200"
+          grep -q "Pipas no Ar" pagina.html
+          curl -sf --max-time 20 -o /dev/null https://grmdev01.github.io/Pipas-No-Ar/js/app.js
